@@ -1,8 +1,10 @@
+import './formulario-de-evento.estilos.css'
 import { CampoDeFormulario } from '../CampoDeFormulario'
 import { TituloFormulario } from '../TituloFormulario'
 import { Label } from '../Label'
 import { CampoDeEntrada } from '../CampoDeEntrada'
-import './formulario-de-evento.estilos.css'
+import { ListSuspensa } from '../ListaSuspensa'
+import { BotaoSalvar } from '../BotaoSalvar'
 
 export function FormularioDeEvento() {
 
@@ -11,6 +13,7 @@ export function FormularioDeEvento() {
       <TituloFormulario>
         Preencha para criar um evento:
       </TituloFormulario>
+      
       <div className="campos">
         <CampoDeFormulario>
           <Label htmlFor="nomeEvento">
@@ -21,15 +24,31 @@ export function FormularioDeEvento() {
             type="text"
             id="nomeEvento" />
         </CampoDeFormulario>
+
         <CampoDeFormulario>
           <Label htmlFor="dataEvento">
             Data do evento
           </Label>
           <CampoDeEntrada
             type="date"
-            id="nomeEvdataEventoento" />
+            id="dataEventoento" />
         </CampoDeFormulario>
-      </div>
+
+        <CampoDeFormulario>
+          <Label htmlFor="dataEvento">
+            Tema do Evento
+          </Label>
+          <ListSuspensa
+            placeholder="Escolha uma opcao"
+            id="temaEvento" />
+        </CampoDeFormulario>
+        </div>
+
+        <div className="acoes">
+          <BotaoSalvar>
+            Criar evento
+          </BotaoSalvar>
+        </div>
     </form>
   )
 }
